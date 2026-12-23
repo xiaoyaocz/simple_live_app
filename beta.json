@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "platforms": {
+    "android": {
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "tag": "android-1.0.1-beta.1",
+      "notes": "Android 手机与平板 1.0.1 测试版",
+      "assets": {
+        "universal": [
+          "simple_live-1.0.1-android-universal.apk"
+        ]
+      }
+    },
+    "android-tv": {
+      "version": "1.0.1",
+      "versionCode": 10001,
+      "tag": "android-1.0.1-beta.1",
+      "notes": "Android TV 1.0.1 测试版",
+      "assets": {
+        "universal": [
+          "simple_live-1.0.1-android-tv-universal.apk"
+        ]
+      }
+    }
+  }
+}

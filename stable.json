@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "platforms": {
+    "windows": {
+      "version": "1.0.4",
+      "tag": "1.0.4",
+      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "assets": {
+        "x64": [
+          "simple_live_desktop-1.0.4-windows-x64-setup.exe",
+          "simple_live_desktop-1.0.4-windows-x64.zip"
+        ]
+      }
+    },
+    "macos": {
+      "version": "1.0.4",
+      "tag": "1.0.4",
+      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "assets": {
+        "arm64": [
+          "simple_live_desktop-1.0.4-macos-arm64.dmg"
+        ]
+      }
+    },
+    "linux": {
+      "version": "1.0.4",
+      "tag": "1.0.4",
+      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "assets": {
+        "x64": [
+          "simple_live_desktop-1.0.4-linux-x64.deb",
+          "simple_live_desktop-1.0.4-linux-x64.tar.gz"
+        ]
+      }
+    }
+  }
+}
