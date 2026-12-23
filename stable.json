@@ -2,36 +2,69 @@
   "schema": 1,
   "platforms": {
     "windows": {
-      "version": "1.0.4",
-      "tag": "1.0.4",
-      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.0.4-windows-x64-setup.exe",
-          "simple_live_desktop-1.0.4-windows-x64.zip"
+          "simple_live_desktop-1.1.0-windows-x64-setup.exe",
+          "simple_live_desktop-1.1.0-windows-x64.zip"
         ]
       }
     },
     "macos": {
-      "version": "1.0.4",
-      "tag": "1.0.4",
-      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
       "assets": {
         "arm64": [
-          "simple_live_desktop-1.0.4-macos-arm64.dmg"
+          "simple_live_desktop-1.1.0-macos-arm64.dmg"
         ]
       }
     },
     "linux": {
-      "version": "1.0.4",
-      "tag": "1.0.4",
-      "notes": "让滚动弹幕跟随显示刷新率并减少高刷下的抖动",
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.0.4-linux-x64.deb",
-          "simple_live_desktop-1.0.4-linux-x64.tar.gz"
+          "simple_live_desktop-1.1.0-linux-x64.deb",
+          "simple_live_desktop-1.1.0-linux-x64.tar.gz"
         ]
       }
+    },
+    "android": {
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "assets": {
+        "universal": [
+          "simple_live-1.1.0-android-universal.apk"
+        ]
+      },
+      "versionCode": 10100
+    },
+    "android-tv": {
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "assets": {
+        "universal": [
+          "simple_live-1.1.0-android-tv-universal.apk"
+        ]
+      },
+      "versionCode": 10100
+    },
+    "ios": {
+      "version": "1.1.0",
+      "tag": "1.1.0",
+      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "assets": {
+        "arm64": [
+          "simple_live-1.1.0-ios-nosign.ipa"
+        ]
+      },
+      "versionCode": 10100
     }
   }
 }
