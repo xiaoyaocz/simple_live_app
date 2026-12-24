@@ -2,69 +2,80 @@
   "schema": 1,
   "platforms": {
     "windows": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.1.0-windows-x64-setup.exe",
-          "simple_live_desktop-1.1.0-windows-x64.zip"
+          "simple_live_desktop-1.2.0-windows-x64-setup.exe",
+          "simple_live_desktop-1.2.0-windows-x64.zip"
         ]
       }
     },
     "macos": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "arm64": [
-          "simple_live_desktop-1.1.0-macos-arm64.dmg"
+          "simple_live_desktop-1.2.0-macos-arm64.dmg"
         ]
       }
     },
     "linux": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.1.0-linux-x64.deb",
-          "simple_live_desktop-1.1.0-linux-x64.tar.gz"
+          "simple_live_desktop-1.2.0-linux-x64.deb",
+          "simple_live_desktop-1.2.0-linux-x64.tar.gz"
         ]
       }
     },
     "android": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "universal": [
-          "simple_live-1.1.0-android-universal.apk"
+          "simple_live-1.2.0-android-universal.apk"
         ]
       },
-      "versionCode": 10100
+      "versionCode": 10200
     },
     "android-tv": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "universal": [
-          "simple_live-1.1.0-android-tv-universal.apk"
+          "simple_live-1.2.0-android-tv-universal.apk"
         ]
       },
-      "versionCode": 10100
+      "versionCode": 10200
     },
     "ios": {
-      "version": "1.1.0",
-      "tag": "1.1.0",
-      "notes": "当前为测试版本：首次全平台统一发布（Windows / macOS / Linux / Android 手机和平板 / Android TV / iOS 未签名 IPA），包含原生移动端、四平台统一账号管理与按平台更新检查。如遇问题请前往 Issues 反馈。",
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "arm64": [
-          "simple_live-1.1.0-ios-nosign.ipa"
+          "simple_live-1.2.0-ios-nosign.ipa"
         ]
       },
-      "versionCode": 10100
+      "versionCode": 10200
+    },
+    "harmonyos": {
+      "version": "1.2.0",
+      "tag": "1.2.0",
+      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "assets": {
+        "universal": [
+          "simple_live-1.2.0-harmonyos-nosign.hap"
+        ]
+      },
+      "versionCode": 10200
     }
   }
 }
