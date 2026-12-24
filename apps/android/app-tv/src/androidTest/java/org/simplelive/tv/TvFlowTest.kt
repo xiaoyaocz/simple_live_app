@@ -243,6 +243,15 @@ class TvFlowTest {
         }
         key(KeyEvent.KEYCODE_BACK)
         await("返回未回到平台列表") { panel?.findFocus()?.tag == "site_bilibili" }
+        for ((keyCode, name) in listOf(KeyEvent.KEYCODE_DPAD_RIGHT to "斗鱼", KeyEvent.KEYCODE_DPAD_DOWN to "虎牙")) {
+            key(keyCode)
+            key(KeyEvent.KEYCODE_DPAD_CENTER)
+            await("${name}账号未提供原生扫码") {
+                visible("${name}账号") && visible("扫码登录")
+            }
+            key(KeyEvent.KEYCODE_BACK)
+            await("账号详情返回后未还原平台列表") { panel?.findFocus()?.tag == "site_bilibili" }
+        }
         key(KeyEvent.KEYCODE_BACK)
         await("未回到账号分组") { focusedSetting("账号") }
         key(KeyEvent.KEYCODE_BACK)

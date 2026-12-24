@@ -9,6 +9,25 @@ use zeroize::Zeroizing;
 pub const INTERNAL_FLAG: &str = "--internal-web-login";
 const MAX_COOKIE_BYTES: usize = 16 * 1024;
 
+// WebView2 退出后可能仍短暂占用文件。由父进程持有本次登录专用的临时目录，
+// 这样即使取消时直接终止了登录子进程，也能清理该会话。
+#[cfg(windows)]
+struct LoginTempDir(tempfile::TempDir);
+
+#[cfg(windows)]
+impl Drop for LoginTempDir {
+    fn drop(&mut self) {
+        for _ in 0..10 {
+            match std::fs::remove_dir_all(self.0.path()) {
+                Ok(()) => return,
+                Err(err) if err.kind() == std::io::ErrorKind::NotFound => return,
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(100)),
+            }
+        }
+        // TempDir 在此后再尝试一次。
+    }
+}
+
 /// 仅检查导航目标是否为当前平台白名单内的 HTTPS 域名。
 pub fn is_allowed_navigation(spec: &WebLoginSpec, raw_url: &str) -> bool {
     if raw_url.is_empty() || raw_url.len() > 4096 {
@@ -50,7 +69,17 @@ pub fn launch(
     }
     let exe = std::env::current_exe().map_err(|_| AccountError::Network)?;
     let mode = if qr_mode { "qr" } else { "web" };
-    let mut child = Command::new(exe)
+    let mut command = Command::new(exe);
+    #[cfg(windows)]
+    let _session = {
+        let dir = tempfile::Builder::new()
+            .prefix("simple-live-web-")
+            .tempdir()
+            .map_err(|_| AccountError::Unsupported)?;
+        command.env("TMP", dir.path()).env("TEMP", dir.path());
+        LoginTempDir(dir)
+    };
+    let mut child = command
         .args([INTERNAL_FLAG, site.as_str(), mode])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -162,7 +191,11 @@ pub fn run_subprocess(site_arg: &str, mode_arg: &str) -> i32 {
         spec.login_url
     };
     let nav_spec = spec;
-    let builder = WebViewBuilder::new_with_web_context(&mut web_context)
+    let mut builder = WebViewBuilder::new_with_web_context(&mut web_context);
+    if let Some(ua) = spec.user_agent {
+        builder = builder.with_user_agent(ua);
+    }
+    let builder = builder
         .with_url(start_url)
         .with_navigation_handler(move |target| is_allowed_navigation(&nav_spec, &target))
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny);

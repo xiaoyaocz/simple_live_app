@@ -129,6 +129,8 @@ private class AccountPanel(private val app: MobileApp) {
         if (error is LiveException.RateLimited) limited = true
         finish(
             when (error) {
+                is LiveException.Cancelled -> "已取消登录"
+                is LiveException.Forbidden -> "平台限制访问或需要额外验证，可尝试网页登录"
                 is LiveException.Expired -> "登录已失效，请重新登录"
                 is LiveException.InvalidInput -> "Cookie 缺少必需字段或格式有误"
                 is LiveException.Malformed -> "无法核验账号，请检查登录信息"
@@ -168,8 +170,7 @@ private class AccountPanel(private val app: MobileApp) {
     }
 
     fun beginQr(site: String) {
-        val cfg = runCatching { accountWebConfig(site) }.getOrNull()
-        if (cfg == null || !cfg.nativeQr) {
+        if (!AccountStore.supportsNativeQr(site)) {
             openWeb(site, qrMode = true)
             return
         }
@@ -381,6 +382,7 @@ internal fun Accounts(app: MobileApp, back: () -> Unit) {
                             if (account.limited) {
                                 Text("请求过于频繁，请稍后重新打开账号管理。")
                             } else {
+                                val nativeQr = remember(current.site) { AccountStore.supportsNativeQr(current.site) }
                                 MenuLink(
                                     Icons.Outlined.Language,
                                     "网页登录",
@@ -389,7 +391,7 @@ internal fun Accounts(app: MobileApp, back: () -> Unit) {
                                 MenuLink(
                                     Icons.Outlined.QrCode,
                                     "扫码登录",
-                                    if (current.site == "bilibili") "使用${title}客户端扫描二维码"
+                                    if (nativeQr) "使用${title}客户端扫描二维码"
                                     else "打开${title}官方登录页扫码",
                                 ) {
                                     dismiss()

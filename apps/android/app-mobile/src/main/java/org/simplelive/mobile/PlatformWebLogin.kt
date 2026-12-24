@@ -56,20 +56,6 @@ private fun isAllowedHost(uri: Uri, allowedHosts: Set<String>): Boolean {
     }
 }
 
-// 创作者中心的官方页面直接提供扫码和验证码登录，不依赖直播首页的弹窗。
-private const val DOUYIN_LOGIN_URL = "https://creator.douyin.com/"
-
-private fun WebSettings.useDouyinDesktopPage() {
-    userAgentString = userAgentString
-        .replace(Regex("""\([^)]*Android[^)]*\)"""), "(X11; Linux x86_64)")
-        .replace("Version/4.0 ", "")
-        .replace(" Mobile ", " ")
-    useWideViewPort = true
-    loadWithOverviewMode = true
-    // 网页会限制自身缩放。由外层统一处理，避免 WebView 再次缩放。
-    setSupportZoom(false)
-}
-
 // 保持创作者中心的桌面布局。外层只变换视图，点击及输入仍由 WebView 处理。
 @SuppressLint("ViewConstructor") // 仅由 Compose 传入现有 WebView，不从 XML 创建。
 internal class DouyinLoginFrame(private val view: WebView, private val qrMode: Boolean) : FrameLayout(view.context) {
@@ -185,11 +171,7 @@ internal fun PlatformWebLogin(
     val canSubmit by rememberUpdatedState(!busy && !limited)
     val allowedHosts = remember(config.allowedHosts) { config.allowedHosts.map { it.lowercase() }.toSet() }
     val douyin = config.site == "douyin"
-    val startUrl = when {
-        douyin -> DOUYIN_LOGIN_URL
-        qrMode -> config.qrLoginUrl
-        else -> config.loginUrl
-    }
+    val startUrl = if (qrMode) config.qrLoginUrl else config.loginUrl
     val hint = when {
         !douyin -> "登录后将自动核验并加密保存，也可手动完成。"
         qrMode -> "请用抖音扫码。可双指缩放、单指拖动，登录后自动核验。"
@@ -335,7 +317,8 @@ internal fun PlatformWebLogin(
                                 builtInZoomControls = true
                                 displayZoomControls = false
                             }
-                            if (douyin) useDouyinDesktopPage()
+                            // 抖音网页限制缩放，由外层桌面视口统一处理。
+                            if (douyin) setSupportZoom(false)
                             javaScriptEnabled = true
                             domStorageEnabled = true
                             allowFileAccess = false

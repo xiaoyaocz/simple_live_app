@@ -63,6 +63,11 @@ internal class TvAccountSection(
     private var secureApplied = false
     private var active = false
     private val qrView = CodeView(host)
+    private val qrFrame = host.column().apply {
+        background = host.box(Color.WHITE, 10)
+        setPadding(host.dp(8), host.dp(8), host.dp(8), host.dp(8))
+        addView(qrView, host.dp(168), host.dp(168))
+    }
 
     private val snapshotListener: (List<AccountSnapshot>) -> Unit = {
         if (active && activeQr == null) {
@@ -133,7 +138,7 @@ internal class TvAccountSection(
         activeQr?.clear()
         activeQr = null
         qrView.clear()
-        (qrView.parent as? LinearLayout)?.removeView(qrView)
+        (qrFrame.parent as? LinearLayout)?.removeView(qrFrame)
     }
 
     private fun renderOverview(focusFirst: Boolean = false) {
@@ -259,12 +264,6 @@ internal class TvAccountSection(
             visibility = GONE
             tag = "qr_container"
         }
-        val qrWhite = host.column().apply {
-            background = host.box(Color.WHITE, 10)
-            setPadding(host.dp(8), host.dp(8), host.dp(8), host.dp(8))
-            addView(qrView, host.dp(168), host.dp(168))
-        }
-        qrCol.addView(qrWhite, WRAP, WRAP)
         qrCol.gap(8)
         qrCol.addView(host.label("请使用${name}客户端扫码", 12, secondary).apply { gravity = Gravity.CENTER }, WRAP, WRAP)
 
@@ -276,10 +275,11 @@ internal class TvAccountSection(
             actionCol.addView(btn, LayoutParams(FILL, WRAP).apply { bottomMargin = host.dp(8) })
             buttons.add(btn)
         }
-        if (site == "bilibili") {
+        val nativeQr = AccountStore.supportsNativeQr(site)
+        if (nativeQr) {
             addAction("扫码登录", primary = true) { beginQr(site, statusTv, qrCol) }
         }
-        addAction("Cookie 登录", primary = site != "bilibili") { promptCookie(site) }
+        addAction("Cookie 登录", primary = !nativeQr) { promptCookie(site) }
         if (snap.state == AccountStateKind.AUTHENTICATED ||
             snap.state == AccountStateKind.PENDING_RETRY ||
             snap.state == AccountStateKind.STORAGE_UNAVAILABLE
@@ -316,15 +316,7 @@ internal class TvAccountSection(
                 return@run
             }
             activeQr = code
-            val qrParent = qrView.parent as? LinearLayout
-            if (qrParent == null) {
-                val frame = host.column().apply {
-                    background = host.box(Color.WHITE, 10)
-                    setPadding(host.dp(8), host.dp(8), host.dp(8), host.dp(8))
-                    addView(qrView, host.dp(168), host.dp(168))
-                }
-                qrContainer.addView(frame, 0, LayoutParams(WRAP, WRAP))
-            }
+            qrContainer.addView(qrFrame, 0, LayoutParams(WRAP, WRAP))
             qrView.setMatrix(code.side, code.modules)
             qrContainer.visibility = VISIBLE
             statusTv.text = "请用${sites[site]}客户端扫码并确认"
@@ -468,6 +460,7 @@ internal class TvAccountSection(
     }
 
     private fun accountErrorText(error: Throwable): String = when (error) {
+        is LiveException.Cancelled -> "已取消登录"
         is LiveException.Expired -> "登录已失效，请重新登录"
         is LiveException.Storage -> "无法访问安全存储，请检查系统设置"
         is LiveException.InvalidInput -> "Cookie 缺少必需字段或格式有误"

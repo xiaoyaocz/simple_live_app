@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import android.view.accessibility.AccessibilityNodeInfo
 import android.webkit.WebView
+import java.util.concurrent.atomic.AtomicBoolean
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.sizeIn
@@ -147,6 +148,32 @@ class AccountFlowTest {
         return false
     }
 
+    // 部分 WebView 不暴露经过外层缩放的虚拟节点。仅检查固定标签的可见性，
+    // 将 CSS 坐标投影到实际裁剪框，测试进程只接收布尔值。
+    private fun checkLoginLabel(label: String, visible: AtomicBoolean) {
+        require(label == "验证码" || label == "扫码登录")
+        inst.runOnMainSync {
+            val view = findWebView(host.window.decorView) ?: return@runOnMainSync
+            if (!view.isShown || view.url?.startsWith("https://creator.douyin.com/") != true) return@runOnMainSync
+            val frame = view.parent as? DouyinLoginFrame ?: return@runOnMainSync
+            val script = """
+                (() => {
+                    const sx = ${view.width * view.scaleX} / innerWidth;
+                    const sy = ${view.height * view.scaleY} / innerHeight;
+                    return [...document.querySelectorAll('span,p,div,h1,h2,h3,button,a,label')].some(el => {
+                        if (el.childElementCount || el.isContentEditable || !el.textContent.includes('$label')) return false;
+                        const r = el.getBoundingClientRect();
+                        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+                        const px = x * sx + ${view.translationX}, py = y * sy + ${view.translationY};
+                        return r.width > 0 && r.height > 0 && px > 0 && px < ${frame.width} &&
+                            py > 0 && py < ${frame.height} && el.contains(document.elementFromPoint(x, y));
+                    });
+                })()
+            """.trimIndent()
+            view.evaluateJavascript(script) { if (it == "true") visible.set(true) }
+        }
+    }
+
     @Test fun douyinWebAndQrShowLoginAndCanBeCancelled() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("guestNetwork") == "true")
         open()
@@ -155,17 +182,21 @@ class AccountFlowTest {
             ui.tap("抖音")
             ui.tap(mode)
             val end = SystemClock.elapsedRealtime() + 45_000
+            val labelVisible = AtomicBoolean(false)
             var visible = false
             while (!visible && SystemClock.elapsedRealtime() < end) {
                 val root = inst.uiAutomation.rootInActiveWindow
                 visible = root != null && root.packageName == inst.targetContext.packageName &&
-                    hasLoginOption(root, label)
+                    (labelVisible.get() || hasLoginOption(root, label))
+                if (!visible) checkLoginLabel(label, labelVisible)
                 if (!visible) SystemClock.sleep(400)
             }
             var initialScale = 0f
             inst.runOnMainSync {
                 val view = checkNotNull(findWebView(host.window.decorView))
                 assertTrue(view.isShown && view.url?.startsWith("https://creator.douyin.com/") == true)
+                assertFalse(view.settings.userAgentString.contains("Mobile"))
+                assertTrue(view.settings.useWideViewPort)
                 assertTrue("抖音$mode 未显示登录选项", visible)
                 initialScale = view.scaleX
                 val frame = view.parent as View
@@ -304,14 +335,19 @@ class AccountFlowTest {
     @Test fun qrSignInCanBeCancelledBeforeApproval() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("guestNetwork") == "true")
         open()
-        ui.tap("登录")
-        ui.tap("扫码登录")
-        ui.waitFor("哔哩哔哩扫码登录")
-        ui.waitFor("请使用哔哩哔哩客户端扫码")
-        ui.tap("取消")
-        ui.waitFor("登录")
-        SystemClock.sleep(3300)
-        assertEquals(AccountStateKind.LOGGED_OUT, AccountStore.snapshot("bilibili").state)
-        assertFalse(ui.has("哔哩哔哩扫码登录"))
+        for ((site, name) in listOf("bilibili" to "哔哩哔哩", "douyu" to "斗鱼", "huya" to "虎牙")) {
+            ui.scrollTo(name)
+            ui.tap(name)
+            ui.tap("扫码登录")
+            ui.waitFor("${name}扫码登录")
+            ui.waitFor("请使用${name}客户端扫码")
+            inst.runOnMainSync { assertNull(findWebView(host.window.decorView)) }
+            ui.tap("取消")
+            ui.waitGone("${name}扫码登录")
+            SystemClock.sleep(3300)
+            assertEquals(AccountStateKind.LOGGED_OUT, AccountStore.snapshot(site).state)
+            assertFalse(AccountStore.hasSavedFile(app, site))
+            assertFalse(ui.has("${name}扫码登录"))
+        }
     }
 }
