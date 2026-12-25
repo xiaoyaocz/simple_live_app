@@ -247,15 +247,29 @@ private class AccountPanel(private val app: MobileApp) {
     }
 }
 
+internal fun shouldProtectAccountWindow(
+    webSite: String?,
+    webQrMode: Boolean,
+    showingNativeQr: Boolean,
+): Boolean {
+    if (showingNativeQr) return false
+    if (webSite != null && (webQrMode || webSite == "douyin")) return false
+    return true
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Accounts(app: MobileApp, back: () -> Unit) {
     val host = checkNotNull(LocalActivity.current)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val account = remember(app) { AccountPanel(app) }
-    DisposableEffect(host, lifecycle, account) {
-        val protect = host.window.attributes.flags and FLAG_SECURE == 0
-        if (protect) host.window.addFlags(FLAG_SECURE)
+    val initiallySecure = remember(host) { host.window.attributes.flags and FLAG_SECURE != 0 }
+    val protectWindow = shouldProtectAccountWindow(
+        webSite = account.web?.site,
+        webQrMode = account.web?.qrMode == true,
+        showingNativeQr = account.qrCode != null,
+    )
+    DisposableEffect(lifecycle, account) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) account.resume()
             if (event == Lifecycle.Event.ON_PAUSE) account.pause()
@@ -264,7 +278,15 @@ internal fun Accounts(app: MobileApp, back: () -> Unit) {
         onDispose {
             lifecycle.removeObserver(observer)
             account.pause()
-            if (protect) host.window.clearFlags(FLAG_SECURE)
+        }
+    }
+    DisposableEffect(host, initiallySecure, protectWindow) {
+        if (!initiallySecure) {
+            if (protectWindow) host.window.addFlags(FLAG_SECURE)
+            else host.window.clearFlags(FLAG_SECURE)
+        }
+        onDispose {
+            if (!initiallySecure) host.window.clearFlags(FLAG_SECURE)
         }
     }
     account.web?.let { state ->
@@ -428,7 +450,7 @@ internal fun Accounts(app: MobileApp, back: () -> Unit) {
     account.qrCode?.let { qr ->
         val title = account.qrSite?.let(::platformTitle).orEmpty()
         AlertDialog(
-            properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+            properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOff),
             onDismissRequest = account::cancel,
             title = { Text("${title}扫码登录") },
             text = {
