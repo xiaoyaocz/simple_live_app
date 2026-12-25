@@ -185,6 +185,11 @@ class AccountFlowTest {
         ui.scrollTo("抖音")
         ui.tap("抖音")
         ui.tap(mode)
+        ui.waitUntil("抖音登录页未解除防截屏") {
+            var unprotected = false
+            inst.runOnMainSync { unprotected = host.window.attributes.flags and FLAG_SECURE == 0 }
+            unprotected
+        }
         if (mode == "扫码登录") {
             ui.waitFor("展开完整页面")
             val end = SystemClock.elapsedRealtime() + 65_000
@@ -250,6 +255,9 @@ class AccountFlowTest {
         changeZoom("缩小登录页") { it < initialScale }
         ui.tap("返回")
         ui.waitFor("登录")
+        inst.runOnMainSync {
+            assertTrue(host.window.attributes.flags and FLAG_SECURE != 0)
+        }
         assertEquals(AccountStateKind.LOGGED_OUT, AccountStore.snapshot("douyin").state)
         assertFalse(AccountStore.hasSavedFile(app, "douyin"))
     }
@@ -416,9 +424,17 @@ class AccountFlowTest {
             ui.tap("扫码登录")
             ui.waitFor("${name}扫码登录")
             ui.waitFor("请使用${name}客户端扫码")
-            inst.runOnMainSync { assertNull(findWebView(host.window.decorView)) }
+            inst.runOnMainSync {
+                assertNull(findWebView(host.window.decorView))
+                assertEquals(0, host.window.attributes.flags and FLAG_SECURE)
+            }
             ui.tap("取消")
             ui.waitGone("${name}扫码登录")
+            ui.waitUntil("关闭扫码弹窗未恢复防截屏") {
+                var secured = false
+                inst.runOnMainSync { secured = host.window.attributes.flags and FLAG_SECURE != 0 }
+                secured
+            }
             SystemClock.sleep(3300)
             assertEquals(AccountStateKind.LOGGED_OUT, AccountStore.snapshot(site).state)
             assertFalse(AccountStore.hasSavedFile(app, site))

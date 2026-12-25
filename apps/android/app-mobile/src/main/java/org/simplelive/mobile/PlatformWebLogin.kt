@@ -69,9 +69,9 @@ internal fun PlatformWebLogin(
     }
     val compact = mode != DouyinLoginFrame.Mode.PAGE
     val hint = when {
-        compact -> "请用抖音 App 扫码，在手机上确认登录。"
+        compact -> "请用抖音 App 扫码，或截屏后在抖音相册识别二维码登录。"
         !douyin -> "登录后将自动核验并加密保存，也可手动完成。"
-        qrMode -> "请在抖音官方页面完成扫码或身份验证。可双指缩放，登录后自动核验。"
+        qrMode -> "请在抖音官方页面完成扫码或身份验证。可截屏后在抖音相册扫码，也可双指缩放。"
         else -> "请选择「验证码登录」。可双指缩放、单指拖动，登录后自动核验。"
     }
     var error by remember(version) { mutableStateOf<String?>(null) }
