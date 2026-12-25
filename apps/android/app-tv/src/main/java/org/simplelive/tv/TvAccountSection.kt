@@ -60,6 +60,7 @@ internal class TvAccountSection(
     private val poll = Runnable { checkLogin() }
     private var selectedSite: String? = null
     private var activeQr: QrCodeData? = null
+    private var douyinModal: DouyinQrModal? = null
     private var secureApplied = false
     private var active = false
     private val qrView = CodeView(host)
@@ -70,7 +71,7 @@ internal class TvAccountSection(
     }
 
     private val snapshotListener: (List<AccountSnapshot>) -> Unit = {
-        if (active && activeQr == null) {
+        if (active && activeQr == null && douyinModal == null) {
             selectedSite?.let { renderSite(it) } ?: renderOverview()
         }
     }
@@ -133,6 +134,8 @@ internal class TvAccountSection(
     }
 
     private fun releaseQr() {
+        douyinModal?.dismiss()
+        douyinModal = null
         handler.removeCallbacks(poll)
         requests.cancel()
         activeQr?.clear()
@@ -278,8 +281,10 @@ internal class TvAccountSection(
         val nativeQr = AccountStore.supportsNativeQr(site)
         if (nativeQr) {
             addAction("扫码登录", primary = true) { beginQr(site, statusTv, qrCol) }
+        } else if (site == "douyin") {
+            addAction("扫码登录", primary = true) { openDouyin(statusTv) }
         }
-        addAction("Cookie 登录", primary = !nativeQr) { promptCookie(site) }
+        addAction("Cookie 登录", primary = !nativeQr && site != "douyin") { promptCookie(site) }
         if (snap.state == AccountStateKind.AUTHENTICATED ||
             snap.state == AccountStateKind.PENDING_RETRY ||
             snap.state == AccountStateKind.STORAGE_UNAVAILABLE
@@ -299,6 +304,37 @@ internal class TvAccountSection(
         }, FILL, WRAP)
 
         if (focusFirst) (buttons.firstOrNull() ?: backBtn).post { (buttons.firstOrNull() ?: backBtn).requestFocus() }
+    }
+
+    private fun openDouyin(status: TextView) {
+        releaseQr()
+        val modal = runCatching {
+            DouyinQrModal(host) { bytes ->
+                if (!active || selectedSite != "douyin" || douyinModal?.isShowing != true) {
+                    bytes.fill(0)
+                    return@DouyinQrModal
+                }
+                douyinModal?.dismiss()
+                status.text = "正在核验抖音账号…"
+                requests.run(
+                    work = { AccountStore.loginCookie(host, it, "douyin", bytes) },
+                    release = { bytes.fill(0) },
+                    failed = { error ->
+                        if (active && selectedSite == "douyin") renderSite("douyin", accountErrorText(error), true)
+                    },
+                ) { snap ->
+                    if (active && selectedSite == "douyin") renderSite("douyin", tvAccountSummary(snap), true)
+                }
+            }
+        }.getOrElse {
+            status.text = "此设备无法加载网页组件，可在手机端登录后同步账号"
+            return
+        }
+        douyinModal = modal
+        dialogs.show(modal) {
+            modal.release()
+            if (douyinModal === modal) douyinModal = null
+        }
     }
 
     private fun beginQr(site: String, statusTv: TextView, qrContainer: LinearLayout) {

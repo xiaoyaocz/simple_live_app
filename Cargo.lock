@@ -6700,6 +6700,7 @@ dependencies = [
  "tao",
  "tempfile",
  "url",
+ "windows 0.62.2",
  "wry",
  "zeroize",
 ]

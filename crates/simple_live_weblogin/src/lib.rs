@@ -6,6 +6,9 @@ use simple_live_sites::{AccountError, SiteId, WebLoginSpec};
 use std::sync::atomic::{AtomicBool, Ordering};
 use zeroize::Zeroizing;
 
+#[cfg(windows)]
+mod douyin;
+
 pub const INTERNAL_FLAG: &str = "--internal-web-login";
 const MAX_COOKIE_BYTES: usize = 16 * 1024;
 
@@ -87,7 +90,19 @@ pub fn launch(
         .spawn()
         .map_err(|_| AccountError::Unsupported)?;
 
-    let mut stdout = child.stdout.take();
+    // Windows 的匿名管道容量可能小于登录结果。立即读取，避免写入与等待退出互锁。
+    let stdout = child.stdout.take().expect("piped child stdout");
+    let reader = thread::spawn(move || {
+        let mut buf = Zeroizing::new(Vec::new());
+        stdout
+            .take((MAX_COOKIE_BYTES + 1) as u64)
+            .read_to_end(&mut buf)
+            .map_err(|_| AccountError::Malformed)?;
+        if buf.is_empty() || buf.len() > MAX_COOKIE_BYTES {
+            return Err(AccountError::Malformed);
+        }
+        Ok(buf)
+    });
     let status = loop {
         if cancel.load(Ordering::Acquire) {
             let _ = child.kill();
@@ -106,19 +121,7 @@ pub fn launch(
     };
 
     match status.code() {
-        Some(0) => {
-            let mut buf = Zeroizing::new(Vec::new());
-            if let Some(ref mut out) = stdout {
-                let mut limited = out.take((MAX_COOKIE_BYTES + 1) as u64);
-                limited
-                    .read_to_end(&mut buf)
-                    .map_err(|_| AccountError::Malformed)?;
-            }
-            if buf.is_empty() || buf.len() > MAX_COOKIE_BYTES {
-                return Err(AccountError::Malformed);
-            }
-            Ok(buf)
-        }
+        Some(0) => reader.join().map_err(|_| AccountError::Network)?,
         Some(2) => Err(AccountError::Cancelled),
         _ => Err(AccountError::Network),
     }
@@ -176,12 +179,19 @@ pub fn run_subprocess(site_arg: &str, mode_arg: &str) -> i32 {
             "网页登录"
         }
     );
-    let Ok(window) = WindowBuilder::new()
+    let builder = WindowBuilder::new()
         .with_title(title)
         .with_inner_size(LogicalSize::new(960.0, 700.0))
-        .with_min_inner_size(LogicalSize::new(480.0, 420.0))
-        .build(&event_loop)
-    else {
+        .with_min_inner_size(LogicalSize::new(480.0, 420.0));
+    #[cfg(windows)]
+    let compact = site == SiteId::Douyin && qr_mode;
+    #[cfg(windows)]
+    let builder = if compact {
+        douyin::window_builder(builder)
+    } else {
+        builder
+    };
+    let Ok(window) = builder.build(&event_loop) else {
         return 1;
     };
 
@@ -200,7 +210,22 @@ pub fn run_subprocess(site_arg: &str, mode_arg: &str) -> i32 {
         .with_navigation_handler(move |target| is_allowed_navigation(&nav_spec, &target))
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny);
 
-    #[cfg(any(target_os = "windows", target_os = "macos"))]
+    #[cfg(windows)]
+    let mut panel = compact.then(|| douyin::Panel::create(&window)).flatten();
+    #[cfg(windows)]
+    let webview_res = if panel.is_some() {
+        builder
+            .with_bounds(douyin::loading_bounds())
+            .with_focused(false)
+            .build_as_child(&window)
+    } else {
+        if compact {
+            window.set_resizable(true);
+            window.set_inner_size(LogicalSize::new(960., 700.));
+        }
+        builder.build(&window)
+    };
+    #[cfg(target_os = "macos")]
     let webview_res = builder.build(&window);
     #[cfg(target_os = "linux")]
     let webview_res = {
@@ -264,8 +289,25 @@ pub fn run_subprocess(site_arg: &str, mode_arg: &str) -> i32 {
                 finished = true;
                 *control_flow = ControlFlow::Exit;
             }
+            #[cfg(windows)]
+            Event::WindowEvent {
+                event: WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. },
+                ..
+            } => {
+                if let (Some(p), Some(wv)) = (&mut panel, &webview_opt) {
+                    p.resize(&window, wv);
+                }
+            }
             Event::MainEventsCleared => {
                 let now = Instant::now();
+                #[cfg(windows)]
+                if let (Some(p), Some(wv)) = (&mut panel, &webview_opt)
+                    && !p.update(&window, wv, now)
+                {
+                    finished = true;
+                    *control_flow = ControlFlow::Exit;
+                    return;
+                }
                 if let Some(deadline) = ready_at {
                     if now >= deadline {
                         if let Some(wv) = webview_opt.as_ref() {
