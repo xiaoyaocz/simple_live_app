@@ -129,7 +129,7 @@ fn sqlite_path(path: &Path) -> std::path::PathBuf {
     let aliases = [("/var", "/private/var"), ("/tmp", "/private/tmp")];
     #[cfg(target_os = "android")]
     let aliases = [("/data/user/0", "/data/data")];
-    expand_system_alias(path, &aliases, fs::canonicalize)
+    expand_system_alias(path, &aliases, |p| fs::canonicalize(p))
 }
 
 #[cfg(all(test, any(target_os = "macos", target_os = "ios")))]
