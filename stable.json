@@ -2,80 +2,80 @@
   "schema": 1,
   "platforms": {
     "windows": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.2.0-windows-x64-setup.exe",
-          "simple_live_desktop-1.2.0-windows-x64.zip"
+          "simple_live_desktop-1.2.2-windows-x64-setup.exe",
+          "simple_live_desktop-1.2.2-windows-x64.zip"
         ]
       }
     },
     "macos": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "arm64": [
-          "simple_live_desktop-1.2.0-macos-arm64.dmg"
+          "simple_live_desktop-1.2.2-macos-arm64.dmg"
         ]
       }
     },
     "linux": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "x64": [
-          "simple_live_desktop-1.2.0-linux-x64.deb",
-          "simple_live_desktop-1.2.0-linux-x64.tar.gz"
+          "simple_live_desktop-1.2.2-linux-x64.deb",
+          "simple_live_desktop-1.2.2-linux-x64.tar.gz"
         ]
       }
     },
     "android": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "universal": [
-          "simple_live-1.2.0-android-universal.apk"
+          "simple_live-1.2.2-android-universal.apk"
         ]
       },
-      "versionCode": 10200
+      "versionCode": 10202
     },
     "android-tv": {
-      "version": "1.2.1",
-      "tag": "1.2.1",
-      "notes": "本次仅更新 Android TV。请先手动安装 1.2.1，之后发现新版本时，即可在电视上选择「下载并安装」。\n- 支持查看下载进度、按返回键取消和下载失败后重试。\n- 安装前会核对文件大小、包名、版本和签名，并在发布页提供 SHA-256 时校验摘要。\n- 首次安装如需授权，可按提示前往系统设置，返回后继续安装。仍可打开发布页或用手机扫码下载。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "universal": [
-          "simple_live-1.2.1-android-tv-universal.apk"
+          "simple_live-1.2.2-android-tv-universal.apk"
         ]
       },
-      "versionCode": 10201
+      "versionCode": 10202
     },
     "ios": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "arm64": [
-          "simple_live-1.2.0-ios-nosign.ipa"
+          "simple_live-1.2.2-ios-nosign.ipa"
         ]
       },
-      "versionCode": 10200
+      "versionCode": 10202
     },
     "harmonyos": {
-      "version": "1.2.0",
-      "tag": "1.2.0",
-      "notes": "- 新增 HarmonyOS 原生客户端，支持手机、折叠屏、平板和二合一设备。\n- Android 手机、iOS 和 HarmonyOS 支持竖屏全屏观看直播。Android TV 改用深色弹窗和双侧抽屉，方便用遥控器操作。\n- 局域网同步支持双向合并和撤销。WebDAV 支持一键双向同步、自动同步和局域网 HTTP 地址。\n- 优化直播线路跳转，修复哔哩哔哩进入直播间后反复换线、斗鱼登录失效和无法播放的问题。\n- 修复抖音分区翻页和桌面端关注列表开播状态异常，Android 抖音登录页支持缩放。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
+      "version": "1.2.2",
+      "tag": "1.2.2",
+      "notes": "- 桌面端新增便携模式。在程序目录创建 `data` 文件夹或空文件 `.portable`，即可将数据和设置保存在程序目录下。换电脑后需重新登录账号并输入 WebDAV 密码。\n- 新增斗鱼、虎牙原生扫码登录。Windows 和 Android 支持抖音扫码登录，遇到二次验证时自动展开完整页面。\n- Android 手机支持截取登录二维码，切换到其他应用扫码后可返回继续登录。修复关注页遇到限流后频繁刷新的问题，保留手动重试。\n- 改善代理 Fake IP 模式下的播放兼容性，细化 Android 播放失败提示。\n- 修复 Windows 缺少系统图标字体时部分图标不显示的问题，改善 macOS 弹幕延迟和播放时自动熄屏的问题。\n- 修复部分 iOS 侧载环境下因路径包含符号链接而无法打开数据库的问题。\n\niOS 的 IPA 和 HarmonyOS 的 HAP 均为未签名安装包，需自行签名后安装。",
       "assets": {
         "universal": [
-          "simple_live-1.2.0-harmonyos-nosign.hap"
+          "simple_live-1.2.2-harmonyos-nosign.hap"
         ]
       },
-      "versionCode": 10200
+      "versionCode": 10202
     }
   }
 }
