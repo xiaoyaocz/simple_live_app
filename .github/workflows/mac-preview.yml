@@ -1,0 +1,16 @@
+name: macOS 优化版验证
+on:
+  push:
+    branches: [macos-optimized]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mac-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dmg:
+    uses: ./.github/workflows/build-macos.yml
+    with:
+      sha: ${{ github.sha }}
+      version: 1.2.2-mac.1
